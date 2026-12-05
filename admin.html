@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin demo | Castellano Family</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Outfit:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<div class="bar">DEMO ADMIN. No real login yet: it only shows entries saved in this browser. Do not collect real participant data until Firebase Authentication is connected.</div>
+<section><div class="w"><p><a href="index.html">&larr; Back to the party</a></p><h2>Admin dashboard</h2>
+<div class="grid" id="stats"></div>
+<label for="q">Search participants</label><input id="q" placeholder="Name, email, country">
+<div class="tw"><table><thead><tr><th>Participant</th><th>Country</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2 style="margin-top:40px">Announcement</h2><textarea id="an" rows="3" placeholder="Shown on the homepage"></textarea><p></p><button class="btn" id="sa">Save announcement</button> <span class="m" id="ok"></span></div></section>
+<script src="app.js"></script><script>
+function draw(){const a=G(),q=$('#q').value.toLowerCase(),c=s=>a.filter(r=>r.s==s).length;
+$('#stats').innerHTML=[['Total',a.length],['Pending',c('pending')],['Approved',c('approved')],['Rejected',c('rejected')]].map(x=>`<div class="box"><span class="big">${x[1]}</span>${x[0]}</div>`).join('');
+$('#rows').innerHTML=a.filter(r=>(r.n+r.e+r.c).toLowerCase().includes(q)).map(r=>`<tr><td><b>${esc(r.n)}</b><br>${esc(r.e)}<br><a href="${/^https?:/.test(r.f)?esc(r.f):'#'}" rel="noopener" target="_blank">Facebook</a></td><td>${esc(r.c)}</td><td>${ST[r.s]}</td><td><button class="btn o" data-i="${r.i}" data-s="approved">Approve</button> <button class="btn o" data-i="${r.i}" data-s="rejected">Reject</button></td></tr>`).join('')||'<tr><td colspan="4" class="m">No registrations yet.</td></tr>'}
+$('#q').oninput=draw;$('#rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=G();a.forEach(r=>{if(r.i==b.dataset.i)r.s=b.dataset.s});S(a);draw()};
+$('#an').value=localStorage.getItem('cf_ann')||'';$('#sa').onclick=()=>{localStorage.setItem('cf_ann',$('#an').value);$('#ok').textContent='Saved (this browser only)'};draw()</script></body></html>
